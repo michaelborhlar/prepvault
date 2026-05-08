@@ -1,0 +1,75 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 58px;
+  background: rgba(10,10,15,0.9); backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+.logo { font-family: var(--font-mono); font-size: 14px; color: var(--accent2); letter-spacing: 0.06em; font-weight: 500; }
+.logo span { color: var(--muted2); }
+.navLinks { display: flex; align-items: center; gap: 12px; }
+.navLink { font-size: 13px; color: var(--muted); text-decoration: none; transition: color var(--t-fast); }
+.navLink:hover { color: var(--text); }
+
+/* Hero */
+.hero {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.heroGlow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,99,255,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.badge {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--accent2); background: rgba(108,99,255,0.1);
+  border: 0.5px solid rgba(108,99,255,0.28); border-radius: 20px;
+  padding: 5px 16px; margin-bottom: 1.75rem;
+}
+.h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 800; line-height: 1.04;
+  letter-spacing: -0.035em; margin-bottom: 1.25rem;
+}
+.h1 em { font-style: normal; color: var(--accent2); }
+.heroSub { font-size: 16px; color: var(--muted); max-width: 480px; line-height: 1.75; font-weight: 300; margin-bottom: 2rem; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* Features */
+.features { padding: 4rem 2.5rem; max-width: 1000px; margin: 0 auto; width: 100%; }
+.featLabel { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted2); margin-bottom: 1.5rem; }
+.featGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.featCard {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 1.25rem; transition: border-color var(--t-fast);
+}
+.featCard:hover { border-color: var(--border3); }
+.featIcon { font-size: 24px; display: block; margin-bottom: 10px; }
+.featCard h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+.featCard p  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* Routes */
+.routes {
+  padding: 0 2.5rem 4rem; max-width: 1000px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+}
+.routeCard {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 1.25rem;
+}
+.routePath { font-family: var(--font-mono); font-size: 12px; color: var(--accent2); margin-bottom: 8px; }
+.routeDesc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* Footer */
+.footer {
+  border-top: 0.5px solid var(--border); padding: 1.5rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footerLogo { font-family: var(--font-mono); font-size: 12px; color: var(--muted2); letter-spacing: 0.08em; }
+.footerSub  { font-size: 12px; color: var(--muted2); }

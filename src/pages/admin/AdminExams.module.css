@@ -1,0 +1,28 @@
+.page { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.75rem; }
+.title { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+.sub   { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 4rem; color: var(--muted); font-size: 14px; }
+.grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.examCard {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 14px;
+  transition: border-color var(--t-fast);
+}
+.examCard:hover { border-color: var(--border3); }
+.cardTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.examTitle { font-size: 14px; font-weight: 600; color: var(--text); }
+.examMeta  { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.badge {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 4px; flex-shrink: 0;
+}
+.badge.active { background: var(--success-bg); color: var(--success); border: 0.5px solid var(--success-border); }
+.badge.draft  { background: var(--surface3); color: var(--muted); border: 0.5px solid var(--border2); }
+.cardStats { display: flex; gap: 0; border: 0.5px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.stat { flex: 1; text-align: center; padding: 8px 4px; border-right: 0.5px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat span { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+.stat label { font-family: var(--font-mono); font-size: 9px; color: var(--muted2); }
+.cardActions { display: flex; gap: 8px; }

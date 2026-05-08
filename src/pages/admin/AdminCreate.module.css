@@ -1,0 +1,65 @@
+.page { animation: fadeIn 0.2s ease; max-width: 820px; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+.header { margin-bottom: 1.75rem; }
+.title { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+.sub   { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+.panel {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 1.5rem; margin-bottom: 1.25rem;
+}
+.panelTitle {
+  font-size: 14px; font-weight: 600; margin-bottom: 1.1rem;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.optional { font-size: 11px; color: var(--muted2); font-weight: 400; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); letter-spacing: 0.08em; }
+
+.formatHint {
+  font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.7;
+}
+.formatHint code {
+  font-family: var(--font-mono); font-size: 11px; background: var(--surface2);
+  border: 0.5px solid var(--border2); border-radius: 4px; padding: 2px 6px; color: var(--accent2);
+  margin: 0 2px;
+}
+
+.parsedCount {
+  margin-top: 10px; font-size: 12px; color: var(--success);
+  font-family: var(--font-mono);
+}
+
+/* Sections */
+.sectionList { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.sectionRow {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--r-md);
+  padding: 10px 14px;
+}
+.secFields { display: flex; gap: 10px; flex: 1; align-items: center; flex-wrap: wrap; }
+.secName { flex: 1; min-width: 160px; font-size: 13px; }
+.secType { width: 160px; font-size: 12px; }
+.secTime { display: flex; align-items: center; gap: 6px; width: 90px; }
+.secTime input { width: 58px; font-size: 12px; text-align: center; }
+.secTime span { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+.removeBtn {
+  background: none; border: none; color: var(--muted2); cursor: pointer;
+  font-size: 13px; padding: 4px; transition: color var(--t-fast); flex-shrink: 0;
+}
+.removeBtn:hover { color: var(--danger); }
+
+.addSectionBtn {
+  width: 100%; padding: 10px; font-size: 12px; font-weight: 500;
+  background: transparent; border: 0.5px dashed var(--border2); border-radius: var(--r-md);
+  color: var(--muted); cursor: pointer; transition: all var(--t-fast);
+  font-family: var(--font-sans);
+}
+.addSectionBtn:hover { border-color: var(--accent); color: var(--text); background: rgba(108,99,255,0.05); }
+
+.actions { display: flex; gap: 10px; justify-content: flex-end; padding-bottom: 3rem; }

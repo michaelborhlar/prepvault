@@ -1,0 +1,47 @@
+.page { animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.75rem; }
+.title { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+.sub   { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+.statsRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.75rem; }
+.statCard {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 1rem 1.25rem;
+}
+.statLabel { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); letter-spacing: 0.08em; margin-bottom: 6px; }
+.statValue { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.statSub   { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.panel {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.panelHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-bottom: 0.5px solid var(--border);
+}
+.panelHeader h3 { font-size: 14px; font-weight: 600; }
+.viewAll { font-size: 12px; color: var(--accent2); text-decoration: none; }
+.viewAll:hover { text-decoration: underline; }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  font-family: var(--font-mono); font-size: 10px; color: var(--muted2);
+  letter-spacing: 0.08em; font-weight: 400; padding: 10px 14px;
+  text-align: left; border-bottom: 0.5px solid var(--border);
+}
+.table td { padding: 13px 14px; border-bottom: 0.5px solid var(--border); }
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { background: var(--surface2); }
+
+.examName { font-weight: 500; color: var(--text); }
+
+.statusBadge {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 4px; text-transform: lowercase;
+}
+.statusBadge.active { background: var(--success-bg); color: var(--success); border: 0.5px solid var(--success-border); }
+.statusBadge.draft  { background: var(--surface3); color: var(--muted); border: 0.5px solid var(--border2); }

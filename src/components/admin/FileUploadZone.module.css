@@ -1,0 +1,99 @@
+.zone {
+  border: 0.5px dashed var(--border2);
+  border-radius: var(--r-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  background: var(--surface2);
+  user-select: none;
+}
+
+.zone:hover,
+.zone.dragging {
+  border-color: var(--accent);
+  background: rgba(108, 99, 255, 0.06);
+}
+
+.zone.hasFile {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon { font-size: 30px; margin-bottom: 4px; }
+
+.placeholder strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.placeholder p {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.hint {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--muted2);
+  border: 0.5px solid var(--border2);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.fileIcon {
+  font-size: 22px;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+.fileInfo strong {
+  font-size: 13px;
+  color: var(--success);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fileInfo p {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

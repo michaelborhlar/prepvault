@@ -1,0 +1,94 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+
+.notFound {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; min-height: 100vh; color: var(--muted);
+}
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+  border-bottom: 0.5px solid var(--border);
+  background: rgba(10,10,15,0.95); backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { font-family: var(--font-mono); font-size: 14px; color: var(--accent2); letter-spacing: 0.06em; font-weight: 500; }
+.logo span { color: var(--muted2); }
+
+.body {
+  display: grid; grid-template-columns: 1fr 380px; gap: 0;
+  flex: 1; max-width: 1100px; margin: 0 auto; width: 100%;
+  padding: 3rem 2rem; gap: 3rem; align-items: start;
+}
+
+/* Left */
+.info { display: flex; flex-direction: column; gap: 1.25rem; }
+.examBadge {
+  display: inline-block; width: fit-content;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+  color: var(--accent2); background: rgba(108,99,255,0.1);
+  border: 0.5px solid rgba(108,99,255,0.28); border-radius: 20px; padding: 4px 14px;
+}
+.examTitle { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.examInstructions { font-size: 14px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+.metaGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.metaItem {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-md);
+  padding: 0.85rem; text-align: center;
+}
+.metaVal   { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.metaLabel { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); margin-top: 2px; display: block; }
+
+.sectionList { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.secHeader { font-family: var(--font-mono); font-size: 10px; color: var(--muted2); letter-spacing: 0.08em; padding: 10px 14px; border-bottom: 0.5px solid var(--border); }
+.secRow { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.secRow:last-child { border-bottom: none; }
+.secTime { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.proctoringNote {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--danger-bg); border: 0.5px solid var(--danger-border);
+  border-radius: var(--r-md); padding: 1rem 1.25rem;
+}
+.procIcon { font-size: 20px; flex-shrink: 0; }
+.proctoringNote strong { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
+.proctoringNote p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* Right */
+.camPanel {
+  background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r-xl);
+  overflow: hidden; display: flex; flex-direction: column; gap: 0;
+  position: sticky; top: 72px;
+}
+.camHeader { padding: 1.25rem 1.25rem 0; }
+.camHeader h3 { font-size: 15px; font-weight: 600; }
+.camHeader p  { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.videoBox {
+  margin: 1rem 1.25rem 0;
+  border-radius: var(--r-md); overflow: hidden;
+  background: #000; aspect-ratio: 4/3; position: relative;
+  border: 0.5px solid var(--border2);
+}
+.video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.noVideo { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted2); font-size: 28px; }
+.noVideo p { font-size: 12px; font-family: var(--font-mono); }
+.liveTag {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  border-radius: 5px; padding: 3px 9px;
+  font-family: var(--font-mono); font-size: 9px; color: var(--success);
+  display: flex; align-items: center; gap: 5px;
+}
+.liveDot { width: 5px; height: 5px; border-radius: 50%; background: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+.permChecks { display: flex; flex-direction: column; gap: 6px; padding: 1rem 1.25rem 0; }
+.check { font-size: 12px; display: flex; gap: 8px; align-items: center; color: var(--muted2); }
+.check span { font-family: var(--font-mono); font-size: 12px; }
+.check.ok      { color: var(--success); }
+.check.pending { color: var(--muted2); }
+
+.camPanel > button,
+.camPanel > a { margin: 1rem 1.25rem 1.25rem; }

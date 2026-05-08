@@ -1,0 +1,93 @@
+.box {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.compact .videoWrap { aspect-ratio: 4/3; }
+
+.videoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #000;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.noCamera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 4/3;
+  color: var(--muted2);
+}
+.camIcon { font-size: 28px; }
+.noCamera p { font-size: 11px; font-family: var(--font-mono); }
+
+.overlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.liveChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.liveChip.good { color: var(--success); }
+.liveChip.bad  { color: var(--danger); }
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--surface2);
+  border-top: 0.5px solid var(--border);
+}
+.statusBar.good { color: var(--success); }
+.statusBar.bad  { color: var(--danger); }
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.statusText { flex: 1; }
+
+.aiLabel {
+  font-size: 9px;
+  color: var(--muted2);
+  margin-left: auto;
+}

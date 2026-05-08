@@ -1,0 +1,89 @@
+.shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+
+.notFound { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; min-height:100vh; color:var(--muted); }
+
+/* ── Topbar ── */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.25rem; height: 54px;
+  background: rgba(10,10,15,0.97); backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border); flex-shrink: 0;
+  gap: 1rem;
+}
+.topLeft { display:flex; align-items:center; gap:16px; min-width:0; flex:1; }
+.logo { font-family:var(--font-mono); font-size:13px; color:var(--accent2); letter-spacing:0.06em; font-weight:500; flex-shrink:0; }
+.logo span { color:var(--muted2); }
+.examInfo { display:flex; align-items:center; gap:10px; min-width:0; }
+.examTitle { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sectionTag {
+  font-family:var(--font-mono); font-size:10px; color:var(--muted);
+  background:var(--surface2); border:0.5px solid var(--border); border-radius:4px; padding:2px 9px;
+  white-space:nowrap;
+}
+
+/* Timer */
+.timerBox {
+  display:flex; align-items:center; gap:8px; flex-shrink:0;
+  background:rgba(239,68,68,0.07); border:0.5px solid rgba(239,68,68,0.2);
+  border-radius:var(--r-md); padding:7px 16px; transition:all 0.3s;
+}
+.timerBox.timerWarn  { background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.3); }
+.timerBox.timerDanger{ background:rgba(239,68,68,0.15); border-color:rgba(239,68,68,0.4); }
+.timerDot { width:7px; height:7px; border-radius:50%; background:var(--danger); animation:pulse 1s infinite; flex-shrink:0; }
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.timerTime { font-family:var(--font-mono); font-size:17px; font-weight:500; color:#fca5a5; letter-spacing:0.06em; }
+.timerBox.timerWarn  .timerTime  { color:var(--warn); }
+
+.topRight { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.progress { font-family:var(--font-mono); font-size:11px; color:var(--muted); white-space:nowrap; }
+
+/* ── Body ── */
+.body { display:grid; grid-template-columns:1fr 290px; flex:1; overflow:hidden; }
+
+/* Questions */
+.questionsArea { padding:1.75rem 2rem; overflow-y:auto; display:flex; flex-direction:column; }
+
+.sectionTabs { display:flex; gap:6px; margin-bottom:1.25rem; flex-wrap:wrap; }
+.tabBtn {
+  font-family:var(--font-sans); font-size:12px; font-weight:500;
+  padding:7px 16px; border-radius:var(--r-md); border:0.5px solid var(--border);
+  background:var(--surface2); color:var(--muted); cursor:pointer; transition:all var(--t-fast);
+}
+.tabBtn:hover { color:var(--text); }
+.tabActive { background:rgba(108,99,255,0.14) !important; border-color:rgba(108,99,255,0.4) !important; color:var(--accent2) !important; }
+
+.navRow { display:flex; gap:8px; justify-content:space-between; padding:1rem 0 2rem; margin-top:auto; }
+.flaggedBtn { color:var(--warn) !important; border-color:var(--warn-border) !important; background:var(--warn-bg) !important; }
+
+/* Sidebar */
+.sidebar {
+  background:var(--surface); border-left:0.5px solid var(--border);
+  padding:1.25rem 1rem; overflow-y:auto;
+  display:flex; flex-direction:column; gap:1.25rem;
+}
+.sideSection { display:flex; flex-direction:column; gap:8px; }
+.sideLabel {
+  font-family:var(--font-mono); font-size:9.5px; color:var(--muted2);
+  letter-spacing:0.1em; display:flex; align-items:center; gap:8px;
+}
+.flagCount {
+  background:var(--danger-bg); color:var(--danger); border:0.5px solid var(--danger-border);
+  font-size:9px; border-radius:4px; padding:1px 6px;
+}
+
+/* Confirm overlay */
+.overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);
+  z-index:200; display:flex; align-items:center; justify-content:center;
+}
+.confirmBox {
+  background:var(--surface); border:0.5px solid var(--border2);
+  border-radius:var(--r-xl); padding:2rem; max-width:420px; width:90%;
+  animation:fadeIn 0.2s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:none}}
+.confirmBox h3 { font-size:18px; font-weight:700; letter-spacing:-0.02em; margin-bottom:10px; }
+.confirmBox p  { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
+.confirmBox strong { color:var(--text); }
+.confirmActions { display:flex; gap:10px; justify-content:flex-end; }
