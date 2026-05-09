@@ -102,7 +102,7 @@ export default function ExamResults() {
             <h1 className={styles.heroTitle}>
               {r.passed
                 ? r.score >= 80 ? 'Excellent work! 🎉' : 'Good effort! ✓'
-                : 'Keep practising. You'll get there.'}
+                : "Keep practising. You'll get there."}
             </h1>
             <p className={styles.heroSub}>{r.examTitle} · {new Date(r.completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
           </div>
